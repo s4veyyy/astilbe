@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday | Astilbe Flowers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f9f0ff, #e6f7ff);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #8a2be2;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #6a5acd;
+            font-style: italic;
+        }
+
+        .flower-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .flower-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .flower-image {
+            height: 200px;
+            background-color: #f0f8ff;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .flower {
+            position: relative;
+            width: 100px;
+            height: 150px;
+        }
+
+        .stem {
+            position: absolute;
+            width: 8px;
+            height: 100px;
+            background: #228b22;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .flower-head {
+            position: absolute;
+            width: 80px;
+            height: 60px;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .petal {
+            width: 20px;
+            height: 25px;
+            background: #ff69b4;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 2px;
+            opacity: 0.8;
+            animation: sway 4s infinite ease-in-out;
+        }
+
+        .petal:nth-child(2n) {
+            background: #ff1493;
+            animation-delay: 0.5s;
+        }
+
+        .petal:nth-child(3n) {
+            background: #db7093;
+            animation-delay: 1s;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-5px) rotate(2deg); }
+        }
+
+        .flower-info {
+            padding: 15px 0;
+        }
+
+        .flower-info h3 {
+            color: #8a2be2;
+            margin-bottom: 10px;
+        }
+
+        .message-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff69b4, #8a2be2, #6a5acd);
+        }
+
+        .message-section h2 {
+            color: #8a2be2;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .message-section p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .signature {
+            font-style: italic;
+            font-weight: bold;
+            color: #8a2be2;
+            margin-top: 20px;
+            font-size: 1.3rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6a5acd;
+            font-size: 0.9rem;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            transform: rotate(45deg);
+            opacity: 0.7;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: -10px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(45deg); opacity: 0.3; }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .flower-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .message-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Happy Birthday!</h1>
+            <p class="subtitle">Celebrating you with the beauty of Astilbe flowers</p>
+        </header>
+        
+        <section class="flower-section">
+            <div class="flower-card">
+                <div class="flower-image">
+                    <div class="flower">
+                        <div class="stem"></div>
+                        <div class="flower-head">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flower-info">
+                    <h3>Pink Astilbe</h3>
+                    <p></p>
+                </div>
+            </div>
+            
+            <div class="flower-card">
+                <div class="flower-image">
+                    <div class="flower">
+                        <div class="stem"></div>
+                        <div class="flower-head">
+                            <div class="petal" style="background: #9370db;"></div>
+                            <div class="petal" style="background: #8a2be2;"></div>
+                            <div class="petal" style="background: #9370db;"></div>
+                            <div class="petal" style="background: #8a2be2;"></div>
+                            <div class="petal" style="background: #9370db;"></div>
+                            <div class="petal" style="background: #8a2be2;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flower-info">
+                    <h3>Purple Astilbe</h3>
+                    <p></p>
+                </div>
+            </div>
+            
+            <div class="flower-card">
+                <div class="flower-image">
+                    <div class="flower">
+                        <div class="stem"></div>
+                        <div class="flower-head">
+                            <div class="petal" style="background: #fff0f5;"></div>
+                            <div class="petal" style="background: #ffffff;"></div>
+                            <div class="petal" style="background: #fff0f5;"></div>
+                            <div class="petal" style="background: #ffffff;"></div>
+                            <div class="petal" style="background: #fff0f5;"></div>
+                            <div class="petal" style="background: #ffffff;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flower-info">
+                    <h3>White Astilbe</h3>
+                    <p></p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="message-section">
+            <h2>A Special Message For You</h2>
+            <p></p>
+            <p></p>
+            <p></p>
+            <p class="signature">“The flowers will bloom again.”</p>
+            <p class="signature">"But for now, let it be”</p>
+        </section>
+        
+        <footer>
+            <p>Created with ❤️ for a very special person</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating hearts
+        const heartsContainer = document.getElementById('hearts');
+        const heartCount = 20;
+        
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Random position
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            
+            // Random size
+            const size = Math.random() * 10 + 10;
+            
+            // Random animation delay and duration
+            const delay = Math.random() * 5;
+            const duration = Math.random() * 3 + 5;
+            
+            heart.style.left = `${left}%`;
+            heart.style.top = `${top}%`;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.animationDelay = `${delay}s`;
+            heart.style.animationDuration = `${duration}s`;
+            
+            heartsContainer.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
